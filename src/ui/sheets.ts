@@ -31,6 +31,7 @@ export function openControls() {
       <div class="row"><span>Keys</span><div class="seg"><button data-mode="easy" class="${st.keyMode === "easy" ? "on" : ""}">Press to play</button><button data-mode="strum" class="${st.keyMode === "strum" ? "on" : ""}">Hold and strum</button></div></div>
       <div class="keys">${FRETS.map(([a, name], i) => `<label class="key"><i style="background:${LANE[i]}"></i><button data-key="${a}" aria-label="${name} key">${cap(a)}</button></label>`).join("")}</div>
       <div class="keys wide">${OTHERS.map(([a, name]) => `<label class="key">${name}<button data-key="${a}">${cap(a)}</button></label>`).join("")}</div>
+      <div class="keys wide drum-keys">${[["Kick","Space"],["Pads","S D F G"],["Cymbals","E R T"]].map(([n,k]) => `<span class="key">Drums: ${n}<button disabled>${k}</button></span>`).join("")}</div>
       <label class="row"><span>Note speed</span><input type="range" id="speed" min="0" max="100" value="${Math.round(((2.4 - st.ahead) / 1.5) * 100)}"></label>
       <label class="row"><span>Volume</span><input type="range" id="volume" min="0" max="100" value="${Math.round(st.volume * 100)}"></label>
       <label class="row"><span>Timing <b id="ms">${bindings.inputOffsetMs > 0 ? "+" : ""}${Math.round(bindings.inputOffsetMs)} ms</b></span><input type="range" id="offset" min="-150" max="150" step="5" value="${Math.round(bindings.inputOffsetMs)}"></label>
