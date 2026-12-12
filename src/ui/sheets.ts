@@ -140,9 +140,9 @@ function tapAlong(body: HTMLElement, done: () => void): () => void {
 export async function openAbout(songs: Song[]) {
   const credits = songs.filter((s) => s.credit).map((s) => `<p><b>${s.title}</b> by ${s.artist}. ${s.credit!.text} <a href="${s.credit!.url}" target="_blank" rel="noopener">${s.credit!.license}</a></p>`).join("");
   const d = sheet("About", `
-    <div><h3>Built with Autochart</h3><p>${BRAND.name} turns songs into charts and judges your playing with <a href="${BRAND.autochartUrl}" target="_blank" rel="noopener">Autochart</a>, an open-source chart maker by dvar0. Its engine and play rules run here unchanged, inside this page. Your songs never leave your computer.</p></div>
+    <div><h3>Built with Autochart</h3><p>${BRAND.name} turns songs into charts and judges your playing with <a href="${BRAND.autochartUrl}" target="_blank" rel="noopener">Autochart</a>, an open-source chart maker by dvar0. Its engine and play rules run here unchanged, inside this page. Your songs never leave your computer.</p>${BRAND.sourceUrl ? `<p><a href="${BRAND.sourceUrl}" target="_blank" rel="noopener">Source code (AGPL-3.0)</a></p>` : ""}</div>
     ${credits ? `<div><h3>Songs</h3>${credits}</div>` : ""}
-    <div><h3>Licences</h3><p>${BRAND.name} is free software under the GNU AGPL, version 3 or later.${BRAND.sourceUrl ? ` <a href="${BRAND.sourceUrl}" target="_blank" rel="noopener">Source code</a>` : ""}</p></div>
+    <div><h3>Licences</h3><p>${BRAND.name} is free software under the GNU AGPL, version 3 or later.</p></div>
     <details data-doc="notice"><summary>Autochart notice</summary></details>
     <details data-doc="license"><summary>GNU AGPL 3.0</summary></details>
     <details data-doc="models"><summary>Model licences</summary></details>

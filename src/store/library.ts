@@ -14,6 +14,8 @@ export interface Song {
   duration: number; // seconds
   addedAt: number;
   lastPlayedAt?: number;
+  /** Instruments the split found little or nothing of ("guitar", "bass"): their charts tend to be odd. */
+  quietParts?: string[];
   audioSha256?: string;
   /** "guitar:medium" -> .chart text. Samples keep theirs in a file (chartsUrl). */
   charts: Record<string, string>;
@@ -93,6 +95,10 @@ async function merge(song: Song, change: (record: Song) => void): Promise<void> 
 export async function saveChart(song: Song, key: string, text: string): Promise<void> {
   song.charts[key] = text;
   if (song.source === "upload") await merge(song, (r) => { r.charts[key] = text; });
+}
+export async function saveQuietParts(song: Song, parts: string[]): Promise<void> {
+  song.quietParts = parts;
+  if (song.source === "upload") await merge(song, (r) => { r.quietParts = parts; });
 }
 /** Keeps the run's score if it beats the saved one. Returns true for a new best. */
 export async function saveScore(song: Song, key: string, score: Score): Promise<boolean> {

@@ -2,6 +2,6 @@
 export const BRAND = {
   name: "Headliner",
   tagline: "Any song. Your stage.",
-  sourceUrl: "", // the public repository, once there is one (AGPL: a hosted copy must link its source)
+  sourceUrl: "https://github.com/JCodesMore/headliner", // the public repository (AGPL: a hosted copy must link its source)
   autochartUrl: "https://github.com/dvar0/autochart",
 };

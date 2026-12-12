@@ -77,6 +77,8 @@ a { color: inherit; }
 .shelf .strip { width: 100%; }
 .note { max-width: 520px; margin: 0; padding: 10px 16px; border-left: 6px solid var(--red); font-size: 15px; line-height: 1.3; }
 .gear { margin: 0 0 10px; padding: 8px 10px; font: 600 14px/1.25 var(--body); letter-spacing: .04em; border: 2px solid var(--ink); border-radius: 3px; background: linear-gradient(90deg, rgba(232,182,44,.75) calc(var(--p, 0) * 100%), transparent 0); font-variant-numeric: tabular-nums; }
+.prev { font: 600 13px/1 var(--body); letter-spacing: .22em; text-transform: uppercase; opacity: .7; }
+.warm { margin: -6px 0 0; text-align: center; font: 600 13px/1.3 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--mustard); font-variant-numeric: tabular-nums; }
 .after { display: flex; gap: 14px; justify-content: center; }
 .foot { display: flex; gap: 18px; align-items: center; }
 
@@ -217,3 +219,116 @@ input[type=range] { width: 100%; accent-color: var(--red); height: 28px; }
   .setlist .score { font-size: 52px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01s !important; transition: none !important; } }
+
+/* ==== Clean look (Dec 12): dark calm surfaces, heavy sans, pills; the fret colours are the only accents. ====
+   A layer over the poster rules above: delete this block to get the gig-poster look back. */
+:root {
+  --paper: #fff; --paper-2: #e9e9ee; --ink: #0b0b0e; --red: #22e06b; --red-dark: #17b955; --mustard: #ffd23f; --wall: #0b0b0e; --r: 14px;
+  --surface: #15161a; --line: rgba(255,255,255,.14); --muted: #a0a3ad;
+  --sans: "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --slab: var(--sans); --show: var(--sans); --body: var(--sans);
+}
+body { letter-spacing: 0; }
+.wall { background: var(--wall); }
+.wall::before { background: radial-gradient(ellipse 70% 50% at 50% 0, rgba(255,255,255,.07), transparent 70%); }
+.paper { background: var(--surface); color: #fff; box-shadow: none; border: 1px solid var(--line); border-radius: var(--r); }
+.tape::before { display: none; }
+.logo, .ticket-big, .flyer b, .cover-name, .stamp, .soundcheck h3, .card h2, .loading b, .setlist h2, .setlist .score, .facts b, .sheet h2, .x, .key button, .sheet h3, .tap-say, .dropveil { font-weight: 800; }
+
+.ticket { -webkit-mask: none; mask: none; border-radius: 999px; height: 92px; min-width: 270px; }
+.ticket::after { display: none; }
+.ticket-wrap { filter: none; }
+.ticket-wrap:hover, .choices .ticket-wrap:hover { transform: translateY(-2px); }
+.choices .ticket-wrap:first-child, .choices .ticket-wrap:last-child { transform: none; }
+.ticket-red { background: #fff; color: var(--ink); }
+.ticket-paper { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.55); }
+.ticket-paper:hover { box-shadow: inset 0 0 0 2px #fff; }
+.ticket-small { font-size: 11px; letter-spacing: .22em; opacity: .7; }
+.ticket-big { font-size: 28px; letter-spacing: -.01em; }
+.ticket-sub { font-size: 13px; letter-spacing: .02em; opacity: .75; }
+.btn { border-radius: 999px; border-color: rgba(255,255,255,.5); letter-spacing: .08em; }
+.paper .btn:hover, .sheet .btn:hover { background: #fff; color: var(--ink); border-color: #fff; }
+.card .btn.main, .toast .btn { background: #fff; color: var(--ink); border-color: #fff; }
+.link { letter-spacing: .1em; }
+
+.logo { font-size: clamp(44px, 8.4vw, 108px); line-height: .95; letter-spacing: -.035em; text-transform: uppercase; color: #fff; text-shadow: none; transform: none; }
+.logo::after { content: ""; display: block; width: clamp(110px, 16vw, 200px); height: 6px; margin: clamp(12px, 2vh, 20px) auto 0; border-radius: 3px; background: linear-gradient(90deg, #22e06b 0 20%, #ff4d4d 0 40%, #ffd23f 0 60%, #3d8bff 0 80%, #ff8a2a 0); }
+.tag { color: var(--muted); letter-spacing: .32em; text-indent: .32em; font-size: clamp(12px, 1.3vw, 15px); }
+.shelf-name, .label { color: var(--muted); opacity: 1; letter-spacing: .2em; font-size: 12px; }
+.warm { color: var(--muted); letter-spacing: .06em; text-transform: none; font-size: 14px; }
+.note { border-left: 1px solid var(--line); }
+
+.flyer, .flyer:nth-child(n), .bill .flyer { transform: none; }
+.flyer { padding: 10px 10px 12px; transition: transform .14s ease, border-color .14s ease; }
+.flyer:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.4); }
+.cover { border-radius: 8px; }
+.cover-name { text-shadow: none; font-size: 20px; }
+.flyer b { margin-top: 10px; font-size: 16px; }
+.flyer span { opacity: 1; color: var(--muted); }
+.flyer .best { border-top: 1px solid var(--line); color: #fff; }
+.flyer .best span { color: #fff; }
+.stars { color: var(--mustard); }
+.tag-sample { left: 8px; bottom: 8px; border-radius: 999px; background: rgba(11,11,14,.78); color: #fff !important; letter-spacing: .14em; font-size: 10px; padding: 5px 9px; }
+.stamp { transform: translateX(-50%); border: 0; border-radius: 999px; background: var(--red); color: var(--ink); font-size: 12px; letter-spacing: .12em; padding: 6px 12px; }
+
+.part { border: 1px solid var(--line); background: var(--surface); }
+.part.on { border-color: var(--red); background: rgba(34,224,107,.12); color: #fff; box-shadow: inset 0 0 0 1px var(--red); }
+.tabs { border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.tab { border-left: 0; border-radius: 999px; letter-spacing: .08em; }
+.tab.on { background: var(--red); color: var(--ink); }
+.tab.on .stars { color: var(--ink); }
+.soundcheck { background: #f4f4f6; color: var(--ink); border: 0; }
+.soundcheck h3 { color: var(--ink); font-size: 22px; letter-spacing: -.01em; }
+.steps li.on { border-color: var(--red-dark); } .steps li.on::after { background: var(--red-dark); }
+.gear { border: 0; border-radius: 8px; background: linear-gradient(90deg, rgba(34,224,107,.55) calc(var(--p, 0) * 100%), rgba(11,11,14,.08) 0); }
+.oops { border-left: 1px solid var(--line); }
+
+.setlist, .card { transform: none; border-radius: 20px; }
+.setlist { padding: 30px 28px 24px; }
+.setlist .who { color: var(--muted); letter-spacing: .1em; font-size: 13px; }
+.setlist .score { letter-spacing: -.03em; }
+.facts { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.facts div + div { border-left: 1px solid var(--line); }
+.facts span, .prev { color: var(--muted); opacity: 1; letter-spacing: .14em; }
+.setlist .stamp { top: 16px; right: 16px; left: auto; transform: none; animation: none; font-size: 12px; }
+.setlist .link { color: #fff; }
+.card h2 { color: #fff; letter-spacing: -.02em; }
+
+dialog.sheet { background: var(--surface); color: #fff; border: 1px solid var(--line); border-radius: 20px; }
+.sheet header { border-bottom: 1px solid var(--line); }
+.sheet h2 { color: #fff; font-size: 24px; letter-spacing: -.02em; }
+.x:hover { background: #fff; color: var(--ink); }
+.row > span:first-child { color: var(--muted); letter-spacing: .14em; font-size: 12px; }
+.row > span:first-child b { color: #fff; }
+.seg { border: 1px solid var(--line); border-radius: 999px; }
+.seg button { letter-spacing: .06em; border-radius: 999px; }
+.seg button + button { border-left: 0; }
+.seg button.on { background: #fff; color: var(--ink); }
+.key { color: var(--muted); letter-spacing: .1em; }
+.key button { border: 1px solid rgba(255,255,255,.3); border-bottom-width: 3px; border-radius: 10px; background: rgba(255,255,255,.05); color: #fff; }
+.key button.learn { background: var(--mustard); color: var(--ink); }
+.key i { border: 0; }
+.sheet details { border-top: 1px solid var(--line); }
+.sheet summary { letter-spacing: .08em; }
+.sheet pre { background: rgba(255,255,255,.06); }
+.sheet p { color: #d6d8de; }
+.pad { border: 2px solid rgba(255,255,255,.6); background: rgba(255,255,255,.04); }
+.pad i { background: #fff; }
+.tap-dots i { border: 1px solid rgba(255,255,255,.5); }
+.tap-dots i.on { border-color: var(--red); }
+.toast { transform: translateX(-50%); border-radius: 999px; padding-left: 22px; letter-spacing: .02em; }
+.dropveil { background: rgba(11,11,14,.92); text-shadow: none; letter-spacing: -.02em; }
+@keyframes rise { from { transform: translate(-50%, -30px); opacity: 0; } }
+@media (max-width: 760px) {
+  .ticket { height: 84px; } .ticket-big { font-size: 25px; }
+  .bill .flyer { border-radius: var(--r); }
+}
+.screen, .strip { scrollbar-color: #3a3c44 transparent; }
+@media (max-width: 760px) { .strip { scrollbar-width: none; } }
+.hint { margin: 10px 0 0; font-size: 14px; line-height: 1.3; color: var(--mustard); }
+.loading .bar { display: block; width: min(320px, 70vw); height: 6px; margin-top: 8px; border-radius: 3px; background: rgba(255,255,255,.18); overflow: hidden; }
+.loading .bar i { display: block; height: 100%; width: 0; background: #fff; border-radius: 3px; transition: width .2s linear; }
+.loading { background: var(--wall); }
+.loading::before { display: none; }
+.loading b { color: #fff; text-shadow: none; letter-spacing: -.02em; }
+.loading span { color: var(--muted); font-size: 15px; }
