@@ -348,3 +348,5 @@ dialog.sheet { background: var(--surface); color: #fff; border: 1px solid var(--
 .choices .ticket-paper { height: 64px; min-width: 200px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.3); }
 .choices .ticket-paper .ticket-big { font-size: 18px; }
 .choices .ticket-paper .ticket-sub { font-size: 12px; }
+/* Buttons read as plain words too; only the wordmark stays in capitals. */
+.ticket-big, .btn, .seg button, .tab, .sheet button, .card button, .ticket-sub { text-transform: none !important; letter-spacing: 0 !important; }
