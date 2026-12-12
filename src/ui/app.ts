@@ -29,8 +29,8 @@ async function sha256Hex(bytes: ArrayBuffer): Promise<string> {
   return [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-type PlayPart = "guitar" | "bass";
-const PARTS: Array<{ id: PlayPart; name: string; art: string }> = [{ id: "guitar", name: "Guitar", art: "guitar.webp" }, { id: "bass", name: "Bass", art: "bass.webp" }];
+type PlayPart = "guitar" | "bass" | "drums";
+const PARTS: Array<{ id: PlayPart; name: string; art: string }> = [{ id: "guitar", name: "Guitar", art: "guitar.webp" }, { id: "bass", name: "Bass", art: "bass.webp" }, { id: "drums", name: "Drums", art: "drums.webp" }];
 const LEVELS: Array<{ id: Difficulty; name: string }> = [{ id: "easy", name: "Easy" }, { id: "medium", name: "Medium" }, { id: "hard", name: "Hard" }, { id: "expert", name: "Expert" }];
 const INKS = ["#e2472a", "#1f8a83", "#c9951a", "#3a3f8f", "#8d2f5e", "#2e6b3a"];
 
@@ -62,7 +62,7 @@ function show(node: HTMLElement, onLeave: (() => void) | null = null) {
   root.replaceChildren(node);
 }
 const stars = (n: number) => `<span class="stars" role="img" aria-label="${n} of 5 stars">${"★".repeat(n)}<i>${"★".repeat(5 - n)}</i></span>`;
-const partOf = (): PlayPart => (settings().part === "bass" ? "bass" : "guitar");
+const partOf = (): PlayPart => (PARTS.some((p) => p.id === settings().part) ? settings().part : "guitar");
 function cover(song: Song) {
   let n = 0;
   for (const ch of song.id) n = (n * 31 + ch.charCodeAt(0)) >>> 0;

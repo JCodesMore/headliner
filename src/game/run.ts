@@ -8,6 +8,7 @@ import { GameEngine } from "../../vendor/autochart/src/highway/GameEngine.js";
 import { parseChart } from "../../vendor/autochart/src/lib/chart/parseChart.js";
 import { buildTempoMap } from "../../vendor/autochart/src/lib/chart/tempoMap.js";
 import { Highway } from "./highway";
+import { DRUM_SESSION, DRUM_KEYCAP_ACTIONS, drumView, drumEventNote } from "./drums";
 import { settings } from "../store/settings";
 
 export interface RunResult { score: number; stars: number; percent: number; maxCombo: number; notesHit: number; totalNotes: number }
@@ -15,7 +16,7 @@ export interface RunOptions {
   canvas: HTMLCanvasElement;
   chartText: string;
   audio: ArrayBuffer;
-  part: "guitar" | "bass";
+  part: "guitar" | "bass" | "drums";
   difficulty: string;
   title: string;
   artist: string;
@@ -68,7 +69,8 @@ export class Run {
 
   private async init() {
     const o = this.o, hw = this.highway, st = settings();
-    const session = this.session = createPlaySession({ chartText: o.chartText, part: o.part, difficulty: o.difficulty });
+    const session = this.session = createPlaySession({ chartText: o.chartText, part: o.part, difficulty: o.difficulty, ...(o.part === "drums" ? DRUM_SESSION : {}) });
+    const drums = o.part === "drums";
     const engine = this.engine = new GameEngine(hw);
     engine.playMode = true;
     await engine.loadAudio(o.audio);
@@ -93,22 +95,22 @@ export class Run {
       tick += Math.max(1, Math.round((res * 4) / den));
     }
     hw.setBeats(beats, bars);
-    hw.session = session;
+    hw.session = drums ? drumView(session) : session;
     hw.ahead = st.ahead;
-    const keys = bindings.get("keyboard", "guitar");
+    const keys = bindings.get("keyboard", drums ? "drums" : "guitar");
     const coarse = matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches;
-    hw.info = { title: o.title, artist: o.artist, duration, keycaps: coarse ? [] : FRET_ORDER.map((a) => keyLabel(keys[a]?.[0])), starKey: coarse ? "TAP THE STAGE" : keyLabel(keys.starPower?.[0]) || "SPACE" };
+    hw.info = { title: o.title, artist: o.artist, duration, keycaps: coarse ? [] : (drums ? DRUM_KEYCAP_ACTIONS : FRET_ORDER).map((a) => keyLabel(keys[a]?.[0])), starKey: coarse ? "TAP THE STAGE" : drums ? "" : keyLabel(keys.starPower?.[0]) || "SPACE" };
 
     this.clock = createPlayClock({ engine, inputOffsetMs: bindings.inputOffsetMs });
     this.hub = createInputHub({ bindings });
 
     const on = (ev: string, fn: (e: any) => void) => this.offs.push(session.on(ev, fn));
     on("hit", (e) => {
-      hw.hit(e.note);
+      hw.hit(drums ? drumEventNote(e) : e.note);
       const c = session.stats.combo as number;
       if (c === 50 || (c >= 100 && c % 100 === 0)) hw.callout(`${c} NOTE STREAK!`);
     });
-    on("miss", (e) => { hw.miss(this.lastCombo >= 10, e?.note); this.duck(); });
+    on("miss", (e) => { hw.miss(this.lastCombo >= 10, drums ? drumEventNote(e) : e?.note); this.duck(); });
     on("overstrum", () => { hw.miss(this.lastCombo >= 10); this.clack(); });
     on("starPower", (e) => hw.starPower(e.active));
     on("soloStart", () => hw.callout("SOLO!", "#efe2c4"));
@@ -141,7 +143,7 @@ export class Run {
     const easyKeys = settings().keyMode === "easy";
     for (const ev of this.hub.drain() as any[]) {
       const t = this.clock.inputTimeAt(ev.time);
-      const easy = FRETS.has(ev.action) && (ev.device === "touch" || (easyKeys && ev.device === "keyboard"));
+      const easy = this.o.part !== "drums" && FRETS.has(ev.action) && (ev.device === "touch" || (easyKeys && ev.device === "keyboard"));
       if (!easy) { this.session.queueInput(ev.action, ev.value, t); continue; }
       // Easy keys: a fret key is the fret and the strum in one press. Keys pressed together are a chord (the
       // judge's own strum leniency waits for the second one); a new press lets go of the notes before it, so

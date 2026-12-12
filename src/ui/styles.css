@@ -332,3 +332,9 @@ dialog.sheet { background: var(--surface); color: #fff; border: 1px solid var(--
 .loading::before { display: none; }
 .loading b { color: #fff; text-shadow: none; letter-spacing: -.02em; }
 .loading span { color: var(--muted); font-size: 15px; }
+
+/* Outside design review, Dec 12: say each thing once, and keep the pause button quiet. */
+.ticket-small, .tag-sample, .shelf-name { display: none !important; }
+.play .pause-btn { background: transparent !important; box-shadow: none !important; border: 1.5px solid rgba(255,255,255,.28); opacity: .7; width: 40px; height: 40px; }
+.play .pause-btn::before { border-color: #fff !important; border-width: 0 4px; width: 12px; height: 14px; }
+.play .pause-btn:hover, .play .pause-btn:focus-visible { opacity: 1; }
