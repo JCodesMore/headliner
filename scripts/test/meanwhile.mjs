@@ -1,0 +1,27 @@
+// Drop a song in, play a sample while it is charted, and see the game hand the new song over afterwards.
+import { open, shot } from "./chrome.mjs";
+const base = process.env.HL_URL || "http://127.0.0.1:5180/";
+const file = process.argv[2] || "../fretmap-testdata/audio/Nine Inch Nails - 1,000,000.mp3";
+const { page, browser } = await open({ url: base, fresh: true });
+page.on("pageerror", (e) => console.log("[pageerror]", String(e).slice(0, 300)));
+await page.setViewportSize({ width: 1440, height: 900 });
+await page.goto(base + "#/"); await page.reload(); await page.waitForSelector("input[type=file]", { state: "attached" });
+await page.setInputFiles("input[type=file]", file);
+await page.waitForSelector("#meanwhile", { timeout: 30000 });
+await page.waitForTimeout(1500);
+console.log(await shot(page, "meanwhile-1-soundcheck"));
+await page.click("#meanwhile");
+await page.waitForFunction(() => window.__hl.run?.started);
+await page.evaluate(() => { const d = (window.__frames = []); let last = performance.now(); const f = (t) => { d.push(t - last); last = t; if (window.__hl.run) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+await page.waitForFunction(() => window.__hl.lastJob && !window.__hl.job()?.error && window.__hl.job()?.phase === "done", null, { timeout: 300000 });
+await page.waitForTimeout(400);
+console.log(await shot(page, "meanwhile-2-toast"));
+console.log("frames while charting:", JSON.stringify(await page.evaluate(() => { const d = window.__frames.slice().sort((a, b) => a - b); return { n: d.length, median: +d[d.length >> 1].toFixed(1), p95: +d[Math.floor(d.length * 0.95)].toFixed(1), p99: +d[Math.floor(d.length * 0.99)].toFixed(1), max: +d[d.length - 1].toFixed(1), over50: d.filter((x) => x > 50).length }; })), JSON.stringify(await page.evaluate(() => window.__hl.lastJob)));
+await page.evaluate(() => window.__hl.run.finish());
+await page.waitForSelector("#next");
+await page.waitForTimeout(900);
+console.log(await shot(page, "meanwhile-3-results"));
+await page.click("#next");
+await page.waitForSelector("#go");
+console.log("handed over to", await page.evaluate(() => location.hash));
+await browser.close();

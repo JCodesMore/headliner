@@ -1,0 +1,2 @@
+# The pinned Autochart copy stays byte for byte as upstream has it.
+vendor/** -text

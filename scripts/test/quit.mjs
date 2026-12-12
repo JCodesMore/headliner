@@ -1,0 +1,24 @@
+// Play from a song's own screen, pause, quit: the song screen must come back. Then restart from pause works.
+import { open } from "./chrome.mjs";
+const base = process.env.HL_URL || "http://127.0.0.1:5180/";
+const { page, browser } = await open({ url: base, fresh: true });
+page.on("pageerror", (e) => console.log("[pageerror]", String(e).slice(0, 300)));
+await page.goto(base + "#/song/fake-it"); await page.reload(); await page.waitForSelector("#go");
+await page.click("[data-part=bass]"); await page.click("[data-level=hard]"); await page.click("#go");
+await page.waitForFunction(() => window.__hl.run?.started && window.__hl.run.time > 1, null, { timeout: 30000 });
+await page.keyboard.press("p");
+await page.waitForSelector(".curtain");
+const paused = await page.evaluate(() => window.__hl.run.time);
+await page.waitForTimeout(700);
+console.log("paused holds:", Math.abs((await page.evaluate(() => window.__hl.run.time)) - paused) < 0.01);
+await page.click("[data-do=restart]");
+await page.waitForFunction(() => !document.querySelector(".curtain") && window.__hl.run.time < 0.5);
+console.log("restart ok, time", await page.evaluate(() => window.__hl.run.time.toFixed(2)));
+await page.keyboard.press("Escape"); await page.waitForSelector(".curtain");
+await page.click("[data-do=resume]"); await page.waitForFunction(() => !document.querySelector(".curtain"));
+const t1 = await page.evaluate(() => window.__hl.run.time); await page.waitForTimeout(600);
+console.log("resume runs:", (await page.evaluate(() => window.__hl.run.time)) > t1 + 0.3);
+await page.keyboard.press("Escape"); await page.click("[data-do=quit]");
+await page.waitForSelector("#go");
+console.log("quit ok:", await page.evaluate(() => location.hash + " run=" + window.__hl.run));
+await browser.close();
