@@ -340,3 +340,6 @@ dialog.sheet { background: var(--surface); color: #fff; border: 1px solid var(--
 .play .pause-btn:hover, .play .pause-btn:focus-visible { opacity: 1; }
 :focus-visible { outline-color: #fff; }
 .drum-keys button[disabled] { opacity: .8; cursor: default; }
+/* Owner's bar: no letter-spaced all-caps labels. Small labels read as plain words. */
+.label, .tag, .row > span:first-child, .key, .facts span, .prev, .setlist .who, .link, .sheet summary { text-transform: none !important; letter-spacing: 0 !important; text-indent: 0 !important; font-size: 14px; }
+.tag { font-size: clamp(15px, 1.5vw, 18px); }
