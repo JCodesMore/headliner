@@ -71,6 +71,7 @@ a { color: inherit; }
 .stamp { position: absolute; top: 44px; left: 50%; transform: translateX(-50%) rotate(-12deg); padding: 5px 10px; border: 3px solid var(--red); border-radius: 4px; color: var(--red); background: rgba(239,226,196,.92); font: 400 15px/1 var(--slab); letter-spacing: .08em; white-space: nowrap; }
 .tag-sample { position: absolute; z-index: 1; left: 0; bottom: 8px; padding: 4px 8px 4px 7px; background: var(--mustard); color: var(--ink); font: 600 11px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; opacity: 1 !important; }
 .flyer .tag-sample { display: inline-block; }
+.bill .flyer .tag-sample { display: none; }
 .shelf { width: min(1180px, 100%); flex: 1; align-content: start; gap: 4px; display: grid; justify-items: center; }
 .shelf-name { margin: 0; font: 600 13px/1 var(--body); letter-spacing: .3em; text-transform: uppercase; opacity: .8; }
 .shelf .strip { width: 100%; }

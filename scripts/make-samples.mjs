@@ -11,6 +11,8 @@ const SAMPLES = [
     credit: { text: "From the album I Don't Know What I'm Doing.", license: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://www.bradsucks.net/" } },
   { id: "shop-vac", title: "Shop Vac", artist: "Jonathan Coulton", cover: "cover-shopvac.webp",
     credit: { text: "From Thing a Week Two.", license: "CC BY-NC 3.0", url: "https://creativecommons.org/licenses/by-nc/3.0/", source: "https://www.jonathancoulton.com/" } },
+  { id: "one-million", title: "1,000,000", artist: "Nine Inch Nails", cover: "cover-million.webp",
+    credit: { text: "From the album The Slip. Shared unchanged for non-commercial use; its charts carry the same licence.", license: "CC BY-NC-SA 3.0 US", url: "https://creativecommons.org/licenses/by-nc-sa/3.0/us/", source: "https://www.nin.com/" } },
 ];
 const PARTS = (process.env.HL_PARTS || "guitar,bass").split(",");
 const LEVELS = ["easy", "medium", "hard", "expert"];
@@ -20,10 +22,14 @@ const dir = path.resolve("public/samples");
 const { page, browser } = await open({ url: base, fresh: true });
 page.on("pageerror", (e) => console.log("[pageerror]", String(e).slice(0, 300)));
 const index = [];
+const before = fs.existsSync(path.join(dir, "index.json")) ? JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8")) : [];
 for (const s of SAMPLES) {
   const file = path.join(dir, s.id, "song.mp3");
   const out = path.join(dir, s.id, "charts.json");
   const charts = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, "utf8")) : {};
+  // a sample whose charts are all written is left as it is (HL_REDO=1 writes them again)
+  const old = before.find((b) => b.id === s.id);
+  if (old && !process.env.HL_REDO && PARTS.every((p) => LEVELS.every((l) => charts[`${p}:${l}`]))) { index.push({ ...old, title: s.title, artist: s.artist, cover: s.cover, credit: s.credit }); continue; }
   await page.goto(base + "#/", { waitUntil: "load" });
   await page.waitForSelector("input[type=file]", { state: "attached" });
   await page.setInputFiles("input[type=file]", file);

@@ -3,7 +3,7 @@
 A five-fret rhythm game that runs entirely in the browser. Play a sample song straight away, or drop in any
 song of your own: it is charted on your own computer (nothing is uploaded) and you play it.
 
-**Play it:** the link to the live site will be added here.
+**Play it:** [headliner-game-steel.vercel.app](https://headliner-game-steel.vercel.app)
 
 Built with [Autochart](https://github.com/dvar0/autochart).
 
@@ -43,6 +43,7 @@ The bundled songs are shared unchanged under their Creative Commons licences. Th
 
 - "Fake It" by [Brad Sucks](https://www.bradsucks.net/). From the album I Don't Know What I'm Doing. Licence: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - "Shop Vac" by [Jonathan Coulton](https://www.jonathancoulton.com/). From Thing a Week Two. Licence: [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/).
+- "1,000,000" by [Nine Inch Nails](https://www.nin.com/). From the album The Slip. Shared unchanged for non-commercial use; its charts carry the same licence. Licence: [CC BY-NC-SA 3.0 US](https://creativecommons.org/licenses/by-nc-sa/3.0/us/).
 
 ## Licences
 

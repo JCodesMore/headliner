@@ -28,5 +28,20 @@
    "url": "https://creativecommons.org/licenses/by-nc/3.0/",
    "source": "https://www.jonathancoulton.com/"
   }
+ },
+ {
+  "id": "one-million",
+  "title": "1,000,000",
+  "artist": "Nine Inch Nails",
+  "cover": "cover-million.webp",
+  "duration": 242.8,
+  "audioUrl": "samples/one-million/song.mp3",
+  "chartsUrl": "samples/one-million/charts.json",
+  "credit": {
+   "text": "From the album The Slip. Shared unchanged for non-commercial use; its charts carry the same licence.",
+   "license": "CC BY-NC-SA 3.0 US",
+   "url": "https://creativecommons.org/licenses/by-nc-sa/3.0/us/",
+   "source": "https://www.nin.com/"
+  }
  }
 ]
