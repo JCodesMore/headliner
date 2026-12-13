@@ -7,13 +7,13 @@ import { createBindings } from "../../vendor/autochart/src/lib/play/input/bindin
 import { GameEngine } from "../../vendor/autochart/src/highway/GameEngine.js";
 import { parseChart } from "../../vendor/autochart/src/lib/chart/parseChart.js";
 import { buildTempoMap } from "../../vendor/autochart/src/lib/chart/tempoMap.js";
-import { Highway } from "./highway";
+import type { Stage } from "./stage";
 import { DRUM_SESSION, DRUM_KEYCAP_ACTIONS, drumView, drumEventNote } from "./drums";
 import { settings } from "../store/settings";
 
 export interface RunResult { score: number; stars: number; percent: number; maxCombo: number; notesHit: number; totalNotes: number }
 export interface RunOptions {
-  canvas: HTMLCanvasElement;
+  stage: Stage;
   chartText: string;
   audio: ArrayBuffer;
   part: "guitar" | "bass" | "drums";
@@ -41,7 +41,7 @@ export function keyLabel(code: string | undefined): string {
 }
 
 export class Run {
-  highway: Highway;
+  highway: Stage;
   private engine: any;
   private session: any;
   private clock: any;
@@ -58,7 +58,7 @@ export class Run {
   started = false;
 
   private constructor(private o: RunOptions) {
-    this.highway = new Highway(o.canvas);
+    this.highway = o.stage;
   }
 
   static async create(o: RunOptions): Promise<Run> {
@@ -167,9 +167,10 @@ export class Run {
   }
 
   private touch() {
-    const c = this.o.canvas, hub = this.hub;
+    const c = this.o.stage.root, hub = this.hub;
     const down = (e: PointerEvent) => {
       if (e.pointerType === "mouse" || this.paused || !this.started) return;
+      if ((e.target as HTMLElement).closest?.("button, a, input, label, dialog, .card")) return;
       e.preventDefault();
       const { lane, top } = this.highway.laneAt(e.clientX, e.clientY);
       const action = top ? "starPower" : FRET_ORDER[lane];

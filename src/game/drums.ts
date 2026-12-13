@@ -5,7 +5,7 @@
 // The session is played as plain 4-lane drums (proDrums: false): a tom key also hits a cymbal of its colour.
 
 export const DRUM_SESSION = { proDrums: false } as const;
-export const DRUM_KEYCAP_ACTIONS = ["", "red", "yellowTom", "blueTom", "greenTom"];
+export const DRUM_KEYCAP_ACTIONS = ["kick", "red", "yellowTom", "blueTom", "greenTom"];
 const SHIFT = 1;
 
 function views(n: any): any[] {
