@@ -3,7 +3,9 @@
 A five-fret rhythm game that runs entirely in the browser. Play a sample song straight away, or drop in any
 song of your own: it is charted on your own computer (nothing is uploaded) and you play it.
 
-**Play it:** [headliner-game-steel.vercel.app](https://headliner-game-steel.vercel.app)
+**Play it:** [headliner-game.subs-7be.workers.dev](https://headliner-game.subs-7be.workers.dev)
+
+If you played at [the original address](https://headliner-game-steel.vercel.app/), use it in the same browser to reach your saved songs and scores. Nothing is transferred between sites.
 
 Built with [Autochart](https://github.com/dvar0/autochart).
 
@@ -23,8 +25,8 @@ chart maker's model files (about 685 MB for guitar, once, kept by the browser).
 - `npm run typecheck` checks the TypeScript.
 
 To host it, any static host works. Send these two headers on every page so the engine's CPU fallback can use
-threads: `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`
-(`vercel.json` already does).
+threads: `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`.
+The build includes these headers in `dist/_headers` for Cloudflare Workers Static Assets. For Vercel, `vercel.json` sets them.
 
 ## What is in here
 

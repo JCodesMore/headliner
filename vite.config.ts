@@ -68,7 +68,7 @@ function headliner(): Plugin {
       this.emitFile({
         type: "asset",
         fileName: "_headers",
-        source: `/*\n${headers}\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n`,
+        source: `/*\n${headers}\n  Access-Control-Allow-Origin: *\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n`,
       });
     },
   };
