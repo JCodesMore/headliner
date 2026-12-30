@@ -3,7 +3,7 @@
 //
 // The page must be cross-origin isolated (the two headers below) so the engine's
 // CPU fallback can use threads; any static host that can send these headers works
-// (Cloudflare Pages, Vercel, Netlify; not GitHub Pages). A `_headers` file is
+// (Cloudflare, Netlify; not GitHub Pages). A `_headers` file is
 // written into dist/ for hosts that read one.
 //
 // Models: by default they come from the pinned Hugging Face repositories listed in

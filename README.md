@@ -5,7 +5,7 @@ song of your own: it is charted on your own computer (nothing is uploaded) and y
 
 **Play it:** [headliner-game.subs-7be.workers.dev](https://headliner-game.subs-7be.workers.dev)
 
-If you played at [the original address](https://headliner-game-steel.vercel.app/), use it in the same browser to reach your saved songs and scores. Nothing is transferred between sites.
+The original address, `headliner-game-steel.vercel.app`, is offline from December 31, 2026. Songs and scores saved there stay in your browser but can't be opened while it is down.
 
 Built with [Autochart](https://github.com/dvar0/autochart).
 
@@ -26,7 +26,7 @@ chart maker's model files (about 685 MB for guitar, once, kept by the browser).
 
 To host it, any static host works. Send these two headers on every page so the engine's CPU fallback can use
 threads: `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`.
-The build includes these headers in `dist/_headers` for Cloudflare Workers Static Assets. For Vercel, `vercel.json` sets them.
+The build writes them to `dist/_headers`, which Cloudflare reads.
 
 ## What is in here
 
